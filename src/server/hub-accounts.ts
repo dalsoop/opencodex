@@ -15,7 +15,7 @@ export const HUB_ACCOUNTS_KEY_ENV = "OPENCODEX_HUB_ACCOUNTS_READ_KEY";
 export const HUB_ACCOUNTS_HEADER = "x-opencodex-hub-accounts-key";
 export const HUB_ACCOUNTS_PROVIDERS = ["anthropic", "openai", "xai"] as const;
 const CACHE_MS = 30_000;
-const QUOTA_FIELDS = ["fiveHourPercent", "fiveHourResetAt", "weeklyPercent", "weeklyResetAt", "monthlyPercent", "monthlyResetAt", "updatedAt"] as const;
+const QUOTA_FIELDS = ["fiveHourPercent", "fiveHourResetAt", "weeklyPercent", "weeklyResetAt", "monthlyPercent", "monthlyResetAt", "resetCredits", "updatedAt"] as const;
 
 type ListRows = (provider: string) => Promise<AccountRow[]>;
 type Body = Record<string, unknown>;

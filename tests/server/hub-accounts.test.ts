@@ -42,7 +42,7 @@ describe("GET /v1/hub-accounts", () => {
   test("returns only masked identity and allow-listed quota fields", async () => {
     const { status, body } = await answerHubAccounts(KEY, KEY, async provider => provider === "anthropic" ? [row(provider, {
       label: "owner@example.com", upstreamAccountKey: "secret-upstream", masked: "sk-xx",
-      quota: { weeklyPercent: 40, weeklyResetAt: 5, extra: "nope" } as unknown as AccountRow["quota"],
+      quota: { weeklyPercent: 40, weeklyResetAt: 5, resetCredits: 2, extra: "nope" } as unknown as AccountRow["quota"],
     })] : []);
     expect(status).toBe(200);
     const text = JSON.stringify(body);
@@ -50,7 +50,7 @@ describe("GET /v1/hub-accounts", () => {
     const account = (body.providers as Record<string, Record<string, unknown>[]>).anthropic[0];
     expect(account.id).toBe("1234");
     expect(account.email).toBe("p***n@example.com");
-    expect(account.quota).toEqual({ weeklyPercent: 40, weeklyResetAt: 5 });
+    expect(account.quota).toEqual({ weeklyPercent: 40, weeklyResetAt: 5, resetCredits: 2 });
   });
 
   test("keeps only rows of the asked provider", async () => {
